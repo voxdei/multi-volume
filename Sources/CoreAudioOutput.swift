@@ -1,6 +1,6 @@
 import CoreAudio
 
-/// Adaptateur CoreAudio de OutputAudio.
+/// CoreAudio adapter for OutputAudio.
 final class CoreAudioOutput: OutputAudio {
     func defaultOutput() -> AudioOutput {
         let id = defaultOutputDevice()
@@ -26,7 +26,7 @@ final class CoreAudioOutput: OutputAudio {
         }
     }
 
-    // Appareils réels de la sortie multiple qui ont un volume réglable.
+    // Real devices of the multi-output device that have a settable volume.
     private func targets() -> [AudioObjectID] {
         let id = defaultOutputDevice()
         guard isMultiOutput(id) else { return [] }
@@ -57,7 +57,7 @@ private func deviceName(_ id: AudioObjectID) -> String {
     var name: Unmanaged<CFString>?
     var size = UInt32(MemoryLayout<Unmanaged<CFString>?>.size)
     guard AudioObjectGetPropertyData(id, &addr, 0, nil, &size, &name) == noErr, let n = name else {
-        return "Appareil \(id)"
+        return String(format: NSLocalizedString("Device %u", comment: ""), id)
     }
     return n.takeRetainedValue() as String
 }
@@ -87,8 +87,8 @@ private func isSettable(_ id: AudioObjectID, _ sel: AudioObjectPropertySelector,
     return AudioObjectIsPropertySettable(id, &addr, &settable) == noErr && settable.boolValue
 }
 
-/// Canaux sur lesquels on peut régler le volume : le canal principal s'il existe,
-/// sinon les canaux stéréo préférés (gauche/droite).
+/// Channels with a settable volume: the main channel if it exists,
+/// else the preferred stereo channels (left/right).
 private func volumeElements(_ id: AudioObjectID) -> [AudioObjectPropertyElement] {
     if isSettable(id, kAudioDevicePropertyVolumeScalar, kMain) { return [kMain] }
     var addr = address(kAudioDevicePropertyPreferredChannelsForStereo, kAudioObjectPropertyScopeOutput)

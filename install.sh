@@ -1,10 +1,10 @@
 #!/bin/bash
-# Construit MultiVolume, l'installe dans /Applications et le lance.
+# Builds MultiVolume, installs it in /Applications and opens it.
 set -euo pipefail
 cd "$(dirname "$0")"
 
 if ! xcode-select -p >/dev/null 2>&1; then
-  echo "Outils Xcode manquants : lance 'xcode-select --install' puis relance ce script."
+  echo "Xcode command line tools missing: run 'xcode-select --install', then run this script again."
   exit 1
 fi
 
@@ -13,4 +13,4 @@ pkill -x MultiVolume 2>/dev/null || true
 rm -rf /Applications/MultiVolume.app
 cp -R MultiVolume.app /Applications/
 open /Applications/MultiVolume.app
-echo "MultiVolume installé et lancé. Autorise-le dans Accessibilité pour les touches volume."
+echo "MultiVolume is installed and running. Allow it in Accessibility for the volume keys."

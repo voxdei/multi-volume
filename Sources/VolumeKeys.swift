@@ -4,10 +4,10 @@ enum VolumeKey {
     case up, down, mute
 }
 
-/// Touches volume du clavier, lues par un event tap (autorisation Accessibilité).
-/// Demande l'autorisation une fois, puis réessaie toutes les 3 s jusqu'à l'obtenir.
-/// Le handler reçoit chaque appui ; s'il renvoie true, l'appui et son relâchement
-/// sont avalés, sinon macOS les reçoit.
+/// Keyboard volume keys, read by an event tap (Accessibility permission).
+/// Asks for the permission once, then retries every 3 s until it gets it.
+/// The handler gets each key press; when it returns true, the press and its release
+/// are swallowed, else macOS gets them.
 final class VolumeKeys {
     private let handler: (VolumeKey) -> Bool
     private var tap: CFMachPort?

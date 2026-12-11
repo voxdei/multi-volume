@@ -1,6 +1,6 @@
 import Cocoa
 
-// MARK: - HUD (remplace la bulle macOS, absente pour une sortie multiple)
+// MARK: - HUD (stands in for the macOS one, missing for a multi-output device)
 
 final class VolumeHUD {
     private let panel: NSPanel
@@ -59,7 +59,7 @@ final class VolumeHUD {
         let w = bar.bounds.width * CGFloat(state.muted ? 0 : state.level)
         fill.frame = NSRect(x: 0, y: 0, width: w, height: bar.bounds.height)
 
-        // Écran sous la souris, en haut à droite sous la barre des menus.
+        // Screen under the mouse, top right below the menu bar.
         let mouse = NSEvent.mouseLocation
         let screen = NSScreen.screens.first { $0.frame.contains(mouse) } ?? NSScreen.main
         if let vf = screen?.visibleFrame {

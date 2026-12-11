@@ -1,5 +1,5 @@
 #!/bin/bash
-# Lance les tests de MultiOutputVolume (sans matériel audio).
+# Runs the MultiOutputVolume tests (no audio hardware needed).
 set -euo pipefail
 cd "$(dirname "$0")"
 

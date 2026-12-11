@@ -1,0 +1,9 @@
+"Mute" = "Mute";
+" — no settable volume" = " — no settable volume";
+"Current output: %@" = "Current output: %@";
+"Not a multi-output device — macOS handles the volume." = "Not a multi-output device — macOS handles the volume.";
+"Allow volume keys…" = "Allow volume keys…";
+"Open at Login" = "Open at Login";
+"Quit" = "Quit";
+"Device %u" = "Device %u";
+"Multi-output volume" = "Multi-output volume";

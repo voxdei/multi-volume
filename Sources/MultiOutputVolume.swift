@@ -21,21 +21,21 @@ enum VolumeStep {
     case up, down
 }
 
-/// Accès au matériel audio. Adaptateurs : CoreAudioOutput (app), FakeAudio (tests).
+/// Access to the audio hardware. Adapters: CoreAudioOutput (app), FakeAudio (tests).
 protocol OutputAudio: AnyObject {
-    /// Sortie par défaut, avec ses appareils quand c'est une sortie multiple.
+    /// Default output, with its devices when it is a multi-output device.
     func defaultOutput() -> AudioOutput
-    /// Volumes des appareils réglables de la sortie multiple par défaut ; vide sinon.
+    /// Volumes of the settable devices of the default multi-output device; empty otherwise.
     func volumes() -> [Float]
-    /// Règle tous les appareils réglables de la sortie multiple par défaut.
+    /// Sets every settable device of the default multi-output device.
     func setVolume(_ value: Float)
     func observeDefaultOutput(_ onChange: @escaping () -> Void)
 }
 
-/// Volume global de la sortie multiple par défaut : 16 crans, muet gardé en mémoire,
-/// niveau lu sur l'appareil le plus fort.
-/// Les verbes renvoient le nouvel état, ou nil sans rien faire quand la sortie
-/// par défaut n'est pas une sortie multiple.
+/// Global volume of the default multi-output device: 16 steps, mute kept in memory,
+/// level read from the loudest device.
+/// The verbs return the new state, or do nothing and return nil when the default
+/// output is not a multi-output device.
 final class MultiOutputVolume {
     private let audio: OutputAudio
     private let steps: Float = 16
@@ -69,7 +69,7 @@ final class MultiOutputVolume {
         change(level: level, muted: !muted)
     }
 
-    // En muet les appareils sont à 0 : on garde le niveau d'avant.
+    // When muted the devices are at 0: keep the previous level.
     private func syncLevel() {
         if !muted, let loudest = audio.volumes().max() { level = loudest }
     }

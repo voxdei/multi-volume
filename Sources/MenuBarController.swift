@@ -1,7 +1,7 @@
 import Cocoa
 import ServiceManagement
 
-/// Icône et menu dans la barre des menus, HUD sur les touches volume.
+/// Menu bar icon and menu, HUD on volume keys.
 final class MenuBarController: NSObject, NSMenuDelegate {
     private let statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
     private let menu = NSMenu()
@@ -66,30 +66,30 @@ final class MenuBarController: NSObject, NSMenuDelegate {
         if state.output.isMulti {
             menu.addItem(disabled(state.output.name))
             menu.addItem(sliderItem)
-            let mute = NSMenuItem(title: "Muet", action: #selector(toggleMute), keyEquivalent: "")
+            let mute = NSMenuItem(title: NSLocalizedString("Mute", comment: ""), action: #selector(toggleMute), keyEquivalent: "")
             mute.target = self
             mute.state = state.muted ? .on : .off
             menu.addItem(mute)
             menu.addItem(.separator())
             for device in state.output.devices {
-                menu.addItem(disabled("   " + device.name + (device.hasVolume ? "" : " — volume non réglable")))
+                menu.addItem(disabled("   " + device.name + (device.hasVolume ? "" : NSLocalizedString(" — no settable volume", comment: ""))))
             }
         } else {
-            menu.addItem(disabled("Sortie actuelle : \(state.output.name)"))
-            menu.addItem(disabled("Pas une sortie multiple — macOS gère le volume."))
+            menu.addItem(disabled(String(format: NSLocalizedString("Current output: %@", comment: ""), state.output.name)))
+            menu.addItem(disabled(NSLocalizedString("Not a multi-output device — macOS handles the volume.", comment: "")))
         }
 
         menu.addItem(.separator())
         if !keys.isActive {
-            let ax = NSMenuItem(title: "Autoriser les touches de volume…", action: #selector(openAccessibility), keyEquivalent: "")
+            let ax = NSMenuItem(title: NSLocalizedString("Allow volume keys…", comment: ""), action: #selector(openAccessibility), keyEquivalent: "")
             ax.target = self
             menu.addItem(ax)
         }
-        let login = NSMenuItem(title: "Ouvrir au démarrage", action: #selector(toggleLogin), keyEquivalent: "")
+        let login = NSMenuItem(title: NSLocalizedString("Open at Login", comment: ""), action: #selector(toggleLogin), keyEquivalent: "")
         login.target = self
         login.state = SMAppService.mainApp.status == .enabled ? .on : .off
         menu.addItem(login)
-        menu.addItem(NSMenuItem(title: "Quitter", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
+        menu.addItem(NSMenuItem(title: NSLocalizedString("Quit", comment: ""), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
     }
 
     private func disabled(_ title: String) -> NSMenuItem {
@@ -102,9 +102,9 @@ final class MenuBarController: NSObject, NSMenuDelegate {
         NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility")!)
     }
 
-    // MARK: Ouverture au démarrage
+    // MARK: Open at login
 
-    // Premier lancement : active l'ouverture au démarrage (désactivable dans le menu).
+    // First launch: turn on open at login (the menu can turn it off).
     private func registerLoginOnFirstLaunch() {
         let key = "didAutoRegisterLogin"
         guard !UserDefaults.standard.bool(forKey: key) else { return }

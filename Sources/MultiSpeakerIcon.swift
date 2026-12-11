@@ -1,6 +1,6 @@
 import Cocoa
 
-// MARK: - Icône barre des menus : deux enceintes + jauge verticale du volume
+// MARK: - Menu bar icon: two speakers + vertical volume gauge
 
 func multiSpeakerIcon(level: Float, muted: Bool) -> NSImage {
     let config = NSImage.SymbolConfiguration(pointSize: 13, weight: .medium)
@@ -14,7 +14,7 @@ func multiSpeakerIcon(level: Float, muted: Bool) -> NSImage {
         speakers?.draw(in: NSRect(x: 0, y: sy, width: ss.width, height: ss.height))
 
         if muted {
-            // Barre oblique, détourée par un trait effacé pour rester lisible.
+            // Slash, with a cleared outline so it stays legible.
             let slash = NSBezierPath()
             slash.move(to: NSPoint(x: 1, y: size.height - 2))
             slash.line(to: NSPoint(x: ss.width - 1, y: 2))
@@ -28,7 +28,7 @@ func multiSpeakerIcon(level: Float, muted: Bool) -> NSImage {
             slash.stroke()
         }
 
-        // Jauge : fond pâle, remplissage proportionnel au volume.
+        // Gauge: pale track, fill proportional to the volume.
         let track = NSRect(x: ss.width + 3, y: 2, width: 3, height: size.height - 4)
         NSColor.black.withAlphaComponent(0.3).setFill()
         NSBezierPath(roundedRect: track, xRadius: 1.5, yRadius: 1.5).fill()
@@ -41,6 +41,6 @@ func multiSpeakerIcon(level: Float, muted: Bool) -> NSImage {
         return true
     }
     img.isTemplate = true
-    img.accessibilityDescription = "Volume sortie multiple"
+    img.accessibilityDescription = NSLocalizedString("Multi-output volume", comment: "")
     return img
 }

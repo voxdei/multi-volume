@@ -1,4 +1,4 @@
-// Tests de MultiOutputVolume, contre un faux matériel audio.
+// Tests of MultiOutputVolume, against fake audio hardware.
 
 import Foundation
 

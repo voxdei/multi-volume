@@ -1,6 +1,6 @@
-// MultiVolume — volume global pour un « Périphérique de sortie multiple » macOS.
-// Slider dans la barre des menus + touches volume du clavier (quand la sortie
-// par défaut est une sortie multiple). Sinon, ne fait rien.
+// MultiVolume: global volume for a macOS Multi-Output Device.
+// Menu bar slider + keyboard volume keys (when the default output is a
+// multi-output device). Otherwise, does nothing.
 
 import Cocoa
 

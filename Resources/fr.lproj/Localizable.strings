@@ -1,0 +1,9 @@
+"Mute" = "Muet";
+" — no settable volume" = " — volume non réglable";
+"Current output: %@" = "Sortie actuelle : %@";
+"Not a multi-output device — macOS handles the volume." = "Pas une sortie multiple — macOS gère le volume.";
+"Allow volume keys…" = "Autoriser les touches de volume…";
+"Open at Login" = "Ouvrir au démarrage";
+"Quit" = "Quitter";
+"Device %u" = "Appareil %u";
+"Multi-output volume" = "Volume sortie multiple";

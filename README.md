@@ -1,4 +1,6 @@
-# MultiVolume
+<p align="center"><img src="Resources/AppIcon-256.png" width="128" alt="MultiVolume icon"></p>
+
+<h1 align="center">MultiVolume</h1>
 
 macOS cannot change the volume of a **Multi-Output Device** (made in Audio MIDI Setup). The volume keys do nothing and the volume slider is greyed out.
 
@@ -48,6 +50,8 @@ The tests run the volume logic against a fake audio device. They need no audio h
 | `Sources/MenuBarController.swift` | Menu bar icon, menu and HUD wiring. |
 | `Sources/VolumeHUD.swift` | On-screen volume bar. |
 | `Sources/MultiSpeakerIcon.swift` | Menu bar icon drawing. |
+| `Resources/AppIcon.icon` | App icon source (Icon Composer format). `./make-icon.sh` compiles it into `Resources/Assets.car` and `Resources/AppIcon.icns` (needs Xcode). |
+| `Resources/*.lproj/Localizable.strings` | Interface text, English and French. |
 | `Tests/main.swift` | Tests of `MultiOutputVolume`, with a fake `OutputAudio` adapter. |
 
 ## Accessibility permission
@@ -62,9 +66,11 @@ tccutil reset Accessibility com.kodosan.multivolume
 
 Then restart MultiVolume and allow it again.
 
-## Note
+## Languages
 
-The app interface is in French.
+English and French. The app uses French when French is in your preferred languages (System Settings › General › Language & Region), and English otherwise.
+
+To add a language, add `Resources/<code>.lproj/Localizable.strings` and the code to `CFBundleLocalizations` in `build.sh`.
 
 ## License
 

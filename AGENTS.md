@@ -3,6 +3,8 @@
 macOS menu bar app, Swift, no Xcode project: `swiftc` on `Sources/*.swift`.
 
 - Build: `./build.sh`. Install and start: `./install.sh`.
+- Interface text: English keys in `NSLocalizedString`, translations in `Resources/{en,fr}.lproj/Localizable.strings`. Add each new string to both files. Code and comments are in English.
+- App icon: edit `Resources/AppIcon.icon`, then run `./make-icon.sh` and commit the compiled `Assets.car` and `AppIcon.icns`. A plain `.icns` alone gets shrunk into a grey tile on macOS 26+.
 - Tests: `./test.sh`. Run them after each change to `Sources/MultiOutputVolume.swift`.
 - Each rebuild changes the ad hoc signature, so macOS drops the Accessibility permission. After `./install.sh`, run `tccutil reset Accessibility com.kodosan.multivolume`, restart the app, and allow it again.
 
