@@ -8,7 +8,7 @@ APP="MultiVolume.app"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS"
 
-swiftc -O main.swift -o "$APP/Contents/MacOS/MultiVolume" \
+swiftc -O Sources/*.swift -o "$APP/Contents/MacOS/MultiVolume" \
   -framework Cocoa -framework CoreAudio -framework ServiceManagement
 
 cat > "$APP/Contents/Info.plist" <<'EOF'

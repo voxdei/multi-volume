@@ -30,6 +30,26 @@ cd multi-volume
 
 To build only, run `./build.sh`. It makes `MultiVolume.app` in the repository folder.
 
+## Tests
+
+```sh
+./test.sh
+```
+
+The tests run the volume logic against a fake audio device. They need no audio hardware.
+
+## Code layout
+
+| File | Role |
+|---|---|
+| `Sources/MultiOutputVolume.swift` | Volume rules: 16 steps, mute, level read from the loudest device. Talks to the hardware only through the `OutputAudio` protocol. |
+| `Sources/CoreAudioOutput.swift` | `OutputAudio` adapter for CoreAudio. |
+| `Sources/VolumeKeys.swift` | Volume-key event tap and the Accessibility permission. |
+| `Sources/MenuBarController.swift` | Menu bar icon, menu and HUD wiring. |
+| `Sources/VolumeHUD.swift` | On-screen volume bar. |
+| `Sources/MultiSpeakerIcon.swift` | Menu bar icon drawing. |
+| `Tests/main.swift` | Tests of `MultiOutputVolume`, with a fake `OutputAudio` adapter. |
+
 ## Accessibility permission
 
 To catch the volume keys, MultiVolume needs the Accessibility permission. Allow it in System Settings › Privacy & Security › Accessibility.

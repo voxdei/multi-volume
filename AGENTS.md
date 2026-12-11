@@ -1,5 +1,11 @@
 # MultiVolume
 
+macOS menu bar app, Swift, no Xcode project: `swiftc` on `Sources/*.swift`.
+
+- Build: `./build.sh`. Install and start: `./install.sh`.
+- Tests: `./test.sh`. Run them after each change to `Sources/MultiOutputVolume.swift`.
+- Each rebuild changes the ad hoc signature, so macOS drops the Accessibility permission. After `./install.sh`, run `tccutil reset Accessibility com.kodosan.multivolume`, restart the app, and allow it again.
+
 ## Agent skills
 
 ### Issue tracker
